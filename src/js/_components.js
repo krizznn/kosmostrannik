@@ -1,15 +1,15 @@
 console.log('components');
 
-'./functions/burger.js';
+import './functions/burger.js';
 
-'./components/scroll-header.js';
+import './components/scroll-header.js';
 
-'./components/star.js';
+import './components/star.js';
 
-'./components/scroll-bar.js';
+import './components/scroll-bar.js';
 
-'./components/card-list.js';
+import './components/card-list.js';
 
-'./components/constellations.js';
+import './components/constellations.js';
 
-'./components/contacts.js';
+import './components/contacts.js';
