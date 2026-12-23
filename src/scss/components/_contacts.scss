@@ -1,0 +1,159 @@
+.contacts {
+    @include flex;
+    flex-direction: column;
+    position: relative; 
+    background: $bg-color;
+    gap: 30px;
+    min-width: 0;
+    padding-bottom: 25px;
+
+    &__text {
+        @include flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 16px;
+        flex-shrink: 0;
+
+        &_h1 {
+            color: $text-color;
+            font-size: clamp(1.75rem, 4.5vw, 4.3125rem);
+            line-height: 1.1;
+            font-family: $font-med;
+        }
+        &_p {
+            color: $text-text;
+            font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+            font-family: $font-med;
+        }
+    }
+    &__form {
+        @include flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        max-width: 460px;
+        padding: 24px;
+        box-sizing: border-box;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+
+        &_row {
+            @include flex;
+            gap: 12px;
+        }
+    }
+
+    &__field {
+        @include flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__label {
+        font-family: $font-med;
+        font-size: 14px;
+        color: $text-color;
+    }
+
+    &__input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        color: $text-color;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+
+        &::placeholder { color: rgba(255, 255, 255, 0.35); }
+        &:focus { border-color: #7c5cff; }
+
+        &_textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+    }
+
+    &__form_footer {
+        position: relative;
+        @include flex;
+        align-items: center;
+    }
+
+    &__submit {
+        padding: 12px 24px;
+        background: #7c5cff;
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        font-family: $font-med;
+        font-size: 15px;
+        cursor: pointer;
+
+        &:hover { background: #6b4ce6; }
+    }
+
+    // отправка недоступна
+    &__notice {
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        margin-left: 12px;
+        padding: 8px 12px;
+        background: #2a2138;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        font-size: 13px;
+        color: $text-color;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+
+        &::before {
+            content: "";
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 6px solid transparent;
+            border-right-color: #2a2138;
+        }
+
+        &.is-visible {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+
+@media (max-width: 1200px) {
+    .contacts__notice {
+        left: 50%;
+        top: 100%;
+        transform: translate(-50%, 8px);
+        margin-left: 0;
+        white-space: normal;
+        width: max-content;
+        max-width: 260px;
+
+        &::before {
+            right: auto;
+            left: 50%;
+            top: auto;
+            bottom: 100%;
+            transform: translateX(-50%);
+            border-right-color: transparent;
+            border-bottom-color: #2a2138;
+        }
+    }
+}
