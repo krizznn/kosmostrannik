@@ -1,0 +1,193 @@
+.scroll {
+    @include flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background: $bg-color;
+
+
+    &__text {
+        @include flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        margin-top: clamp(16px, 3vh, 24px);
+        padding: 0 16px;
+        flex-shrink: 0;
+
+        &_h1 {
+            @include heading-h1;
+            margin: 0;
+        }
+
+        &_p {
+            @include text-p;
+            margin: 0;
+            margin-top: 6px;
+        }
+    }
+
+    &__images {
+        @include flex;
+        align-items: center;
+        cursor: default;
+
+        &.is-dragging {
+            cursor: grabbing;
+        }
+
+        height: clamp(300px, 64vh, 800px);
+        flex: none;
+        width: 100%;
+        margin-top: clamp(8px, 1.5vh, 16px);
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        gap: clamp(20px, 3vw, 60px);
+        padding: 0 clamp(16px, 3vw, 40px);
+
+        scroll-snap-type: x proximity;
+
+        scrollbar-width: none;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        
+
+        &_img {
+        flex-shrink: 0;
+        display: block;
+        width: auto;
+
+        scroll-snap-align: center;
+        cursor: grab;
+        user-select: none;
+
+        transition: filter 0.3s ease, transform 0.2s ease;
+        position: relative;
+
+            &:hover {
+                filter: brightness(1.15);
+                transform: scale(1.03);
+            }
+
+            // активная планета (из JS при клике)
+            &.is-active {
+                filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.7));
+                transform: scale(1.05);
+                z-index: 10;
+            }
+
+            &:nth-child(2) { height: clamp(56px, 8vh, 120px); }    // Меркурий
+            &:nth-child(3) { height: clamp(88px, 13vh, 190px); }   // Венера
+            &:nth-child(4) { height: clamp(92px, 14vh, 220px); }   // Земля
+            &:nth-child(5) { height: clamp(70px, 10vh, 160px); }   // Марс
+            &:nth-child(6) { height: clamp(160px, 28vh, 440px); }  // Юпитер
+            &:nth-child(7) { height: clamp(140px, 24vh, 380px); }  // Сатурн
+            &:nth-child(8) { height: clamp(110px, 19vh, 300px); }  // Уран
+            &:nth-child(9) { height: clamp(105px, 18vh, 290px); }  // Нептун
+
+            &:first-child {   // Солнце
+                height: clamp(300px, 60vh, 800px);
+            }
+        }
+    }
+
+    &__stars {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.6);
+    animation: twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: var(--star-opacity, 0.8);
+        transform: scale(1);
+    }
+    50% {
+        opacity: calc(var(--star-opacity, 0.8) * 0.3);
+        transform: scale(0.8);
+    }
+}
+
+
+
+.planet-modal {
+    @include modal-shell;
+    &__card {
+        position: relative;
+        max-width: 900px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        box-sizing: border-box;
+        text-align: center;
+
+        background: rgba($bg-color, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 20px;
+
+        // анимация появления карточки
+        transform: translateY(24px) scale(0.96);
+        transition: transform 0.3s ease;
+    }
+
+    &.is-open &__card {
+        transform: translateY(0) scale(1);
+    }
+
+    &__img {
+        height: 120px;
+        width: auto;
+        margin: 0 auto 12px;
+        display: block;
+    }
+
+    &__title {
+        @include modal-text;
+    }
+
+    &__text {
+        @include text-p;
+        margin: 0 0 16px;
+
+        a.modal-link {
+            color: $primary-light;
+            text-decoration: none;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: $primary-color;
+            }
+        }
+    }
+
+    &__facts {
+        color: $text-color;
+        margin: 0;
+        padding-left: 20px;
+        text-align: left;
+
+        li {
+            margin-bottom: 6px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+    }
+}
