@@ -1,0 +1,18 @@
+@mixin heading-h1 {
+    color: $text-color;
+    font-size: clamp(1.75rem, 4.5vw, 4.3125rem);
+    line-height: 1.1;
+}
+
+@mixin text-p {
+    color: $text-text;
+    font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+    font-family: $font-text;
+}
+
+
+@mixin modal-text {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    color: $text-color;
+}

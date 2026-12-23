@@ -18,8 +18,31 @@
   justify-content: center;
 }
 
+
 @mixin flex-all-sb {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+
+
+@mixin flex-all-fs { 
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+@mixin flex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+@mixin flex-img{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }

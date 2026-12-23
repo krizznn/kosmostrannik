@@ -1,0 +1,191 @@
+.hero {
+    position: relative;
+    z-index: 1;
+    background: $bg-color;
+    @include flex-all-sb;
+    gap: clamp(20px, 4vw, 60px); 
+    padding: 0 clamp(16px, 5vw, 90px);
+
+    &__textContent {
+        @include flex-all-fs;
+        min-width: clamp(280px, 45vw, 500px); 
+        gap: clamp(24px, 3vw, 49px);
+        z-index: 2; 
+        flex: 1;
+
+        &_h1 {
+            z-index: 1;
+            @include heading-h1;
+        }
+
+        &_text {
+            @include text-p;
+        }
+
+        &_span {
+            color: $primary-color;
+        }
+
+        &_btn {
+            @include flex-btn;
+            width: auto; 
+            padding: 18px 32px; 
+            height: auto; 
+            color: $text-color;
+            background-color: $primary-color;
+            border-radius: $border-rad;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-family: $font-button;
+            gap: 70px;
+            
+            text-decoration: none; 
+            display: inline-flex;  
+            align-items: center;    
+
+            svg {
+                flex-shrink: 0;
+                fill: currentColor;
+                margin-left: 12px;
+            }
+
+            &:hover {
+                background-color: $primary-hover;
+                color: $text-hover;
+            }
+        }
+    }
+
+    &__images {
+        position: relative;
+        aspect-ratio: 1 / 1; // контейнер всегда квадратный
+        width: clamp(320px, 45vw, 620px); 
+        @include flex-img;
+        flex: 0 0 auto; // У блока короче свой размер, и мы его не сжимаем и не растягиваем
+        margin-left: auto; 
+
+
+        // свечение под планетой
+        &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 92%;
+            aspect-ratio: 1 / 1;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                rgba($primary-color, 0.35) 0%,
+                rgba($primary-color, 0.12) 45%,
+                transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        &_orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+
+            circle {
+                fill: none;
+                stroke: rgba(255, 255, 255, 0.25);
+                stroke-width: 0.2;
+            }
+
+            // малая орбита
+            .orbit-small {
+                stroke-dasharray: 0.5 1.5;
+                opacity: 0.7;
+            }
+
+            // внешняя орбита
+            .orbit-big {
+                stroke-dasharray: 4 4;
+                opacity: 0.5;
+            }
+        }
+
+        &_img {
+            position: relative; // планета поверх свечения и орбит
+            z-index: 1;
+            width: 100%;
+            height: 100%; // заполняет квадрат
+            object-fit: contain;
+            display: block;
+        }
+    }
+
+    
+    &__stars {
+        position: absolute;
+        inset: 0;             
+        z-index: 0;            
+        pointer-events: none;  
+        overflow: hidden;
+    }
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.6); // лёгкое свечение
+    animation: twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: var(--star-opacity, 0.8);
+        transform: scale(1);
+    }
+    50% {
+        opacity: calc(var(--star-opacity, 0.8) * 0.3);
+        transform: scale(0.8);
+    }
+}
+
+
+
+// Мобилка
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 16px;
+        gap: 25px;
+    }
+
+    .hero__textContent {
+        align-items: center;
+        text-align: center;
+        gap: 32px;
+        min-width: 100%; // На мобилке текст во всю ширину
+
+        &_btn {
+            width: 100%;
+            max-width: 320px;
+            justify-content: center; // Иконка по центру кнопки
+            gap: 100px;
+            
+            svg {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+        }
+    }
+
+    .hero__images {
+        justify-content: center;
+        width: clamp(280px, 80vw, 500px); // Чуть меньше на телефоне
+        margin: 0 auto;
+    }
+}
