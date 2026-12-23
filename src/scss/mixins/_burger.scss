@@ -1,26 +1,29 @@
 /* stylelint-disable */
 
 @mixin burger {
-  --burger-width: 30px;
-  --burger-height: 30px;
-  --burger-line-height: 2px;
+  --burger-width: 35px;
+  --burger-height: 25px;
+  --burger-line-height: 5px;
+  --burger-line-radius: 3px;
 
   position: relative;
   border: none;
   padding: 0;
   width: var(--burger-width);
   height: var(--burger-height);
-  color: #000;
-  background-color: transparent;
+  color: $text-color;
+  background-color: $bg-color;
   cursor: pointer;
 
   &::before,
-  &::after {
+  &::after,
+  .burger__line {
     content: "";
     position: absolute;
     left: 0;
     width: 100%;
     height: var(--burger-line-height);
+    border-radius: var(--burger-line-radius);
     background-color: currentColor;
     transition: transform 0.3s ease-in-out, top 0.3s ease-in-out;
   }
@@ -34,32 +37,23 @@
   }
 
   &__line {
-    position: absolute;
-    left: 0;
     top: 50%;
-    width: 100%;
-    height: var(--burger-line-height);
-    background-color: currentColor;
     transform: translateY(-50%);
-    transition: transform 0.3s ease-in-out;
   }
 
   &--active {
     &::before {
       top: 50%;
-      transform: rotate(45deg);
-      transition: transform 0.3s ease-in-out, top 0.3s ease-in-out;
+      transform: translateY(-50%) rotate(45deg);
     }
 
     &::after {
       top: 50%;
-      transform: rotate(-45deg);
-      transition: transform 0.3s ease-in-out, top 0.3s ease-in-out;
+      transform: translateY(-50%) rotate(-45deg);
     }
 
     .burger__line {
-      transform: scale(0);
-      transition: transform 0.3s ease-in-out;
+      transform: translateY(-50%) scale(0);
     }
   }
 }
