@@ -78,7 +78,7 @@ function render(index) {
     const sign = SIGNS[index];
 
     // картинка созвездия
-    box.innerHTML = `<img src="../img/${sign.key}.svg" alt="Созвездие «${sign.name}»">`;
+    box.innerHTML = `<img src="img${sign.key}.svg" alt="Созвездие «${sign.name}»">`;
 
     // текст
     nameEl.textContent = sign.name;
