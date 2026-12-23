@@ -61,10 +61,10 @@ const SIGNS = [
     },
 ];
 
-// ===== состояние =====
+// состояние
 let current = SIGNS.findIndex(s => s.key === 'taurus'); // старт: Телец 
 
-// ===== элементы =====
+// элементы 
 const box = document.getElementById('constellation-box');
 const nameEl = document.querySelector('.constellations__text_h2');
 const aboutEl = document.querySelector('.constellations__text_p');
@@ -73,7 +73,7 @@ const prevBtn = document.getElementById('prev-sign');
 const nextBtn = document.getElementById('next-sign');
 const signBtns = document.querySelectorAll('.constellations__ring_sign');
 
-// ===== отрисовка =====
+// отрисовка
 function render(index) {
     const sign = SIGNS[index];
 
@@ -92,7 +92,7 @@ function render(index) {
     current = index;
 }
 
-// ===== стрелки (зацикленные) =====
+//стрелки (зацикленные)
 prevBtn.addEventListener('click', () => {
     render((current - 1 + SIGNS.length) % SIGNS.length);
 });
@@ -101,7 +101,7 @@ nextBtn.addEventListener('click', () => {
     render((current + 1) % SIGNS.length);
 });
 
-// ===== кнопки-знаки на кольце =====
+// кнопки-знаки на кольце
 signBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         const index = SIGNS.findIndex(s => s.key === btn.dataset.sign);

@@ -1,0 +1,30 @@
+<section id="contacts" class="contacts">
+    <div class="contacts__stars" aria-hidden="true" data-stars="65"></div>
+
+    <div class="contacts__text">
+        <h1 class="contacts__text_h1">Контакты</h1>
+        <p class="contacts__text_p">Есть вопрос или идея для нового раздела? Напиши — будем рады обратной связи!</p>
+
+    <form class="contacts__form" novalidate>
+        <div class="contacts__form_row">
+            <label class="contacts__field">
+                <span class="contacts__label">Имя</span>
+                <input type="text" name="name" class="contacts__input" placeholder="Твоё имя">
+            </label>
+            <label class="contacts__field">
+                <span class="contacts__label">Почта</span>
+                <input type="email" name="email" class="contacts__input" placeholder="name@example.com">
+            </label>
+        </div>
+
+        <label class="contacts__field">
+            <span class="contacts__label">Сообщение</span>
+            <textarea name="message" class="contacts__input contacts__input_textarea" placeholder="Расскажи, о чём хочешь поговорить"></textarea>
+        </label>
+
+        <div class="contacts__form_footer">
+            <button type="submit" class="contacts__submit">Отправить</button>
+            <span class="contacts__notice" role="status" aria-live="polite">К сожалению, отправка пока недоступна 😢</span>
+        </div>
+    </form>
+</section>
