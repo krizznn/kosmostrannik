@@ -1,1 +1,87 @@
-// ваш код
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: $bg-color;
+
+    &.is-scrolled {
+        background-color: rgba($bg-color, 0.85);
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px clamp(20px, 4vw, 90px); // отступы, чтобы не лезло за края
+    }
+    
+    &__logo {
+        display: block;
+        flex-shrink: 0; 
+
+        svg {
+            display: block;
+            width: clamp(140px, 28vw, 282px); // от 140px на мобилке до 282px на десктопе
+            height: auto;
+        }
+    }
+
+    &__list {
+        display: flex;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__link {
+        text-decoration: none;
+        color: $text-color; 
+        font-weight: 500;
+        transition: color 0.2s;
+
+        &:hover {
+            color: $primary-color;
+        }
+    }
+
+    &__nav {
+        @include small-tablet {
+            position: fixed;
+            top: 80px;
+            right: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: calc(100vh - 80px);
+            background: $bg-color;
+            transition: right 0.4s ease;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+
+            z-index: 1000; // чтобы короче планета не вылетала поверх бургера
+
+
+            &.menu--active {
+                right: 0;
+            }
+
+            .header__list {
+                flex-direction: column;
+                padding: 1.5rem 1rem;
+                .header__link {
+                    font-size: 1.25rem;
+                    padding: 12px 0;
+                }
+            }
+        }
+    }
+
+    .burger {
+        @include burger;
+        display: none;
+
+        @include small-tablet {
+            display: block;
+        }
+    }
+}
