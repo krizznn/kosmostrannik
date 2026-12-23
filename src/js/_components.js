@@ -9,3 +9,5 @@ import { createStars } from './components/star.js';
 import { track } from './components/scroll-bar.js';
 
 import { cards } from './components/card-list.js';
+
+import { constellations } from './components/constellations.js';
