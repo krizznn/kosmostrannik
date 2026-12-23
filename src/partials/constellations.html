@@ -1,0 +1,103 @@
+<section id="constellations" class="constellations">
+    <div class="constellations__stars" aria-hidden="true" data-stars="60"></div>
+    <h1 class="constellations__h1">Зодиакальные созвездия</h1>
+    <div class="constellations__content">
+        <div class="constellations__text">
+
+            <h2 class="constellations__text_h2"></h2>
+            <p class="constellations__text_p"></p>
+
+            <div class="constellations__text_btn">
+                <button class="constellations__text_btn_B" id="prev-sign" aria-label="Предыдущее созвездие">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="10" viewBox="0 0 12 10" fill="none">
+                        <path d="M10.75 4.75H0.75M4.75 8.75L0.75 4.75L4.75 0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#F5F1FF"/>
+                    </svg>
+                </button>
+                <button class="constellations__text_btn_B" id="next-sign" aria-label="Следующее созвездие">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="10" viewBox="0 0 12 10" fill="none">
+                        <path d="M0.75 4.75H10.75M6.75 8.75L10.75 4.75L6.75 0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#F5F1FF"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+
+        <div class="constellations__wheel">
+        <div class="constellations__ring">
+            <button class="constellations__ring_sign" data-sign="aries" aria-label="Овен">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M25 33V24M25 24C24 17 17 16 17 21C17 23 18 24 19 25M25 24C26 17 33 16 33 21C33 23 32 24 31 25" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign active" data-sign="taurus" aria-label="Телец">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M18 17C18 20 21 23 25 23M25 23C29 23 32 20 32 17M25 23C23.6739 23 22.4021 23.5268 21.4645 24.4645C20.5268 25.4021 20 26.6739 20 28C20 29.3261 20.5268 30.5979 21.4645 31.5355C22.4021 32.4732 23.6739 33 25 33C26.3261 33 27.5979 32.4732 28.5355 31.5355C29.4732 30.5979 30 29.3261 30 28C30 26.6739 29.4732 25.4021 28.5355 24.4645C27.5979 23.5268 26.3261 23 25 23Z" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="gemini" aria-label="Близнецы">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M18 17C22.6667 20.3333 27.3333 20.3333 32 17M18 33C22.6667 29.6667 27.3333 29.6667 32 33M22 19V31M28 19V31" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="cancer" aria-label="Рак">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M19 20.0001C23 16.0001 28 17.0001 32 20.0001M31 30.0001C27 34.0001 22 33.0001 18 30.0001M18 22.0001C18 22.7957 18.3161 23.5588 18.8787 24.1214C19.4413 24.684 20.2044 25.0001 21 25.0001C21.7956 25.0001 22.5587 24.684 23.1213 24.1214C23.6839 23.5588 24 22.7957 24 22.0001C24 21.2044 23.6839 20.4414 23.1213 19.8788C22.5587 19.3161 21.7956 19.0001 21 19.0001C20.2044 19.0001 19.4413 19.3161 18.8787 19.8788C18.3161 20.4414 18 21.2044 18 22.0001ZM32 28.0001C32 27.2044 31.6839 26.4414 31.1213 25.8788C30.5587 25.3161 29.7956 25.0001 29 25.0001C28.2044 25.0001 27.4413 25.3161 26.8787 25.8788C26.3161 26.4414 26 27.2044 26 28.0001C26 28.7957 26.3161 29.5588 26.8787 30.1214C27.4413 30.684 28.2044 31.0001 29 31.0001C29.7956 31.0001 30.5587 30.684 31.1213 30.1214C31.6839 29.5588 32 28.7957 32 28.0001Z" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="leo" aria-label="Лев">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M18 26C17.2044 26 16.4413 26.3161 15.8787 26.8787C15.3161 27.4413 15 28.2044 15 29C15 29.7956 15.3161 30.5587 15.8787 31.1213C16.4413 31.6839 17.2044 32 18 32C18.5591 31.9573 19.095 31.7589 19.547 31.4271C19.999 31.0953 20.3489 30.6435 20.5572 30.1229C20.7654 29.6023 20.8236 29.0337 20.7251 28.4818C20.6266 27.9298 20.3754 27.4165 20 27C17 22 20 18 24 18C29 18 30 22 28 26C26 31 27 34 31 33L33 31" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="virgo" aria-label="Дева">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M17 19C19 19 20 21 20 23V24M20 24V31M20 24C20 18 25 18 25 23V24M25 24V31M25 24C25 18 30 18 30 23M30 23V29C30 29.2433 30.0066 29.4735 30.0197 29.691M30 23C33.1597 22.2101 33.8235 26.412 30.0197 29.691M30.0197 29.691C30.1688 32.1556 31.1622 33 33 33M30.0197 29.691C29.0082 30.563 27.6806 31.3698 26 32" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="libra" aria-label="Весы">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                    <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                    <path d="M17 32H33M17 28H22C21.1605 27.3704 20.5403 26.4925 20.2274 25.4908C19.9145 24.4892 19.9247 23.4144 20.2566 22.4189C20.5884 21.4233 21.2251 20.5574 22.0764 19.9438C22.9278 19.3302 23.9506 19 25 19C26.0494 19 27.0722 19.3302 27.9236 19.9438C28.7749 20.5574 29.4116 21.4233 29.7434 22.4189C30.0753 23.4144 30.0855 24.4892 29.7726 25.4908C29.4597 26.4925 28.8395 27.3704 28 28H33" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="scorpio" aria-label="Скорпион">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M17 19C19 19 20 21 20 23M20 23V30M20 23C20 18 25 18 25 23M25 23V30M25 23C25 18 30 18 30 23V29C30 31.6667 31.3333 32.3333 34 31M32 33L34 31L32 29" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="sagittarius" aria-label="Стрелец">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M18 32L23.5 26.5M23.5 26.5L32 18M23.5 26.5L20 23M23.5 26.5L27 30M32 25V18H25" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="capricorn" aria-label="Козерог">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M25.1397 30.5C25.1757 29.5589 25.9179 28.3527 27 27.0001C29 25.0001 32 22.0001 31 20.0001C30 18.0001 27 17.0001 26 20.0001L22.4634 29L20.9634 23.5C19.9634 19.5 19 18.0001 17 20.0001M27 27.0001C31.4634 31 26.8212 33.1249 25.4634 31.5C25.2251 31.2148 25.1251 30.8789 25.1397 30.5M25.1397 30.5C24.9634 31 25.1397 35 22.4634 35" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="aquarius" aria-label="Водолей">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M17 23L21 20L25 23L29 20L33 23M17 30L21 27L25 30L29 27L33 30" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+            <button class="constellations__ring_sign" data-sign="pisces" aria-label="Рыбы">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                <path d="M25 44.5C35.7696 44.5 44.5 35.7696 44.5 25C44.5 14.2304 35.7696 5.5 25 5.5C14.2304 5.5 5.5 14.2304 5.5 25C5.5 35.7696 14.2304 44.5 25 44.5Z" fill="#141021" stroke="#443656"/>
+                <path d="M19 17C24 23 24 27 19 33M31 17C26 23 26 27 31 33M17 25H33" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#BCADD9"/>
+                </svg>
+            </button>
+        </div>
+        <div class="constellations__svg" id="constellation-box"></div>
+    </div>
+    </div>
+</section>
