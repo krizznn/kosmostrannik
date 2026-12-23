@@ -1,0 +1,135 @@
+.footer {
+    width: 100%;
+    background: $bg-color;
+    color: $text-color;
+    font-family: sans-serif;
+
+        .container {
+            margin: 0 auto;
+            padding: 40px clamp(20px, 4vw, 90px);
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        &__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        &__brand {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        &__logo {
+            display: block;
+            margin-bottom: 8px;
+            
+            svg {
+                max-width: 100%;
+                height: auto;
+                display: block;
+            }
+        }
+
+        &__p {
+            @include text-p;
+        }
+
+        &__nav {
+            flex: 1;
+            text-align: right;
+            
+            @media (max-width: 768px) {
+            text-align: center;
+            margin-top: 20px;
+            }
+        }
+
+        &__list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 24px;
+            
+            @media (max-width: 768px) {
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            }
+        }
+
+        &__link {
+            color: $text-color;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            font-family: $font-med;
+
+            &:hover {
+            color: $primary-color;
+            }
+        }
+
+        &__divider {
+            border: 0;
+            border-top: 1px solid #222;
+            width: 100%;
+            margin: 0;
+        }
+
+        &__bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: $primary-light;
+            padding-top: 10px;
+
+            @media (max-width: 768px) {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+            }
+        }
+
+        &__copy {
+            color: $primary-light;
+            font-family: $font-med;
+        }
+
+        &__up {
+            color: $primary-light;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+
+            &:hover {
+            color: $text-color;
+            }
+
+            .footer__arrow {
+            display: inline-block;
+            
+            svg {
+                width: 16px;
+                height: 16px;
+                fill: none;
+            }
+            }
+        }
+}
