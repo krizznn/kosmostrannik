@@ -1,0 +1,186 @@
+.constellations {
+    @include flex;
+    flex-direction: column;
+    position: relative;
+    background: $bg-color;
+    gap: 50px;
+    min-width: 0;
+    padding: 60px 16px;
+
+    &__h1 {
+        @include heading-h1;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    &__content {
+        @include flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        width: 100%;
+        max-width: 1100px;
+        min-width: 0;
+        position: relative;
+        z-index: 1;
+        margin: 0 auto;
+    }
+
+
+    &__wheel {
+        --sign-size: 56px;
+        --wheel-size: clamp(280px, calc(100vw - 700px), 420px);
+        --ring-radius: calc((var(--wheel-size) - var(--sign-size)) / 2);
+        position: relative;
+        width: var(--wheel-size);
+        height: var(--wheel-size);
+        flex-shrink: 0;
+    }
+
+    &__ring {
+        position: absolute;
+        inset: calc(var(--sign-size) / 2);
+        border-radius: 50%;
+        border: 1px solid rgba(245, 241, 255, 0.15);
+        pointer-events: none;
+    }
+
+    &__ring_sign {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: var(--sign-size);
+        height: var(--sign-size);
+        margin: calc(var(--sign-size) / -2) 0 0 calc(var(--sign-size) / -2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+        pointer-events: auto;
+        z-index: 2;
+
+        &:nth-child(1)  { transform: rotate(-120deg) translate(var(--ring-radius)) rotate(120deg); }
+        &:nth-child(2)  { transform: rotate(-90deg)  translate(var(--ring-radius)) rotate(90deg); }
+        &:nth-child(3)  { transform: rotate(-60deg)  translate(var(--ring-radius)) rotate(60deg); }
+        &:nth-child(4)  { transform: rotate(-30deg)  translate(var(--ring-radius)) rotate(30deg); }
+        &:nth-child(5)  { transform: rotate(0deg)    translate(var(--ring-radius)) rotate(0deg); }
+        &:nth-child(6)  { transform: rotate(30deg)   translate(var(--ring-radius)) rotate(-30deg); }
+        &:nth-child(7)  { transform: rotate(60deg)   translate(var(--ring-radius)) rotate(-60deg); }
+        &:nth-child(8)  { transform: rotate(90deg)   translate(var(--ring-radius)) rotate(-90deg); }
+        &:nth-child(9)  { transform: rotate(120deg)  translate(var(--ring-radius)) rotate(-120deg); }
+        &:nth-child(10) { transform: rotate(150deg)  translate(var(--ring-radius)) rotate(-150deg); }
+        &:nth-child(11) { transform: rotate(180deg)  translate(var(--ring-radius)) rotate(-180deg); }
+        &:nth-child(12) { transform: rotate(210deg)  translate(var(--ring-radius)) rotate(-210deg); }
+
+        svg, img, span {
+            transition: transform 0.25s ease, filter 0.25s ease, drop-shadow 0.25s;
+            
+        }
+
+        &:hover {
+            color: $text-hover;
+
+            svg, img, span {
+                transform: translateY(-3px) scale(1.12);
+                filter: drop-shadow(0 0 8px $primary-light);
+            }
+        }
+
+        &.active {
+
+            svg, img, span {
+                transform: translateY(-3px) scale(1.12);
+                filter: drop-shadow(0 0 8px $primary-light);
+            }
+        }
+
+    }
+
+    &__ring_icon {
+        width: clamp(20px, 3.5vw, 30px);
+        height: clamp(20px, 3.5vw, 30px);
+    }
+
+    &__svg {
+        position: absolute;
+        inset: calc(var(--sign-size) / 2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+        }
+    }
+
+    &__text {
+        @include flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        flex: 1 1 auto;     // чтобы текст подстраивался
+        min-width: 0;
+        gap: 10px;
+
+        &_h2 {
+            color: $text-color;
+        }
+
+        &_p {
+            @include text-p;
+            overflow-wrap: break-word;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        &_btn {
+            gap: 10px;
+
+            &_B {
+                border: none;
+                border-radius: 8px;
+                background-color: $btn-bg;
+                min-width: 44px;
+                min-height: 44px;
+                cursor: pointer;
+                transition: background-color 0.2s;
+
+                &:hover {
+                    background-color: $btn-bg-hover;
+                    color: $text-hover;
+                }
+            }
+        }
+    }
+}
+
+@include tablet {
+    .constellations {
+        &__content {
+            flex-direction: column-reverse;
+            gap: 20px;
+        }
+
+        &__wheel {
+            --wheel-size: min(420px, calc(100vw - 32px));
+            --sign-size: 44px;
+            margin: 0 auto;
+        }
+    }
+}
+
+@include mobile {
+    .constellations {
+        &__wheel {
+            --sign-size: 38px;
+        }
+    }
+}
