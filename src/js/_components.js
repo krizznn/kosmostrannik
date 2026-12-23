@@ -1,1 +1,5 @@
 console.log('components');
+
+import { burger } from './functions/burger.js';
+
+import { header } from './components/scroll-header.js';
