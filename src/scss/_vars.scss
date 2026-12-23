@@ -1,6 +1,8 @@
+@use "sass:color";
+
 // ========== ЦВЕТА ==========
 $primary-color: #5623FF;
-$primary-hover: darken($primary-color, 10%);
+$primary-hover: color.adjust($primary-color, $lightness: -10%);
 $primary-light: #BCABFF;
 $dark-color: #2d2d2d;
 $light-color: #f8f9fa;
@@ -9,9 +11,8 @@ $bg-color: #070810;
 $btn-bg: #121120;
 $btn-bg-hover: #251947;
 
-
 $text-color: #F5F1FF;
-$text-hover: darken($text-color, 10%);
+$text-hover: color.adjust($text-color, $lightness: -10%);
 $text-text: #A5A7BD;
 
 // ========== ШРИФТЫ ==========
@@ -25,6 +26,6 @@ $font-med: 'MontserratMedium';
 // ========== ОТСТУПЫ ==========
 $gap-sm: 0.5rem;
 $gap-md: 1rem;
-$gap-lg: 2rem;  
+$gap-lg: 2rem;
 
 $border-rad: 8px;
